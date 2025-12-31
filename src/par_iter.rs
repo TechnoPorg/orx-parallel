@@ -744,6 +744,9 @@ where
     where
         Map: Fn(Self::Item) -> Out + Sync + Clone;
 
+    /// Yields the index of elements in the source collection along with the item.
+    fn enumerate(self) -> impl ParIter<R, Item = (usize, Self::Item)>;
+
     /// Creates an iterator which uses a closure `filter` to determine if an element should be yielded.
     ///
     /// # Examples

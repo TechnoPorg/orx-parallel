@@ -205,6 +205,11 @@ where
             IterationOrder::Arbitrary => prc::next_any::m(orchestrator, params, iter, map_self).1,
         }
     }
+
+    fn enumerate(self) -> impl ParIter<R, Item = (usize, Self::Item)> {
+        let (orchestrator, params, iter) = self.destruct();
+        Par::new(orchestrator, params, iter.enumerate())
+    }
 }
 
 impl<I, R> Par<I, R>

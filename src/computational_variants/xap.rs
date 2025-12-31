@@ -244,4 +244,13 @@ where
             }
         }
     }
+
+    fn enumerate(self) -> impl ParIter<R, Item = (usize, Self::Item)> {
+        let (orchestrator, params, iter, x1) = self.destruct();
+        let x1 = move |(idx, i)| {
+            let vo = x1(i);
+            vo.map(move |x| (idx, x))
+        };
+        ParXap::new(orchestrator, params, iter.enumerate(), x1)
+    }
 }
